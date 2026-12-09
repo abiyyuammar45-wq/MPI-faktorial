@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Checkmate Factorial</title>
+<meta name="claude:search" content="Media pembelajaran matematika interaktif untuk kelas XII SMA tentang faktorial. Berisi materi, permainan catur 1 lawan komputer dengan tantangan soal faktorial, latihan 10 soal, refleksi, dan hasil belajar. Bertema papan catur hitam, putih, dan emas.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f2e3;--fg:#1b1a17;--card:#fffdf6;--ln:#d8c68a;--gd:#8f6f08;--ok:#1d7a3e;--no:#b3261e;--sl:#efe3b8;--sd:#8a7a45;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e0f;--fg:#f3eedd;--card:#1a1a1c;--ln:#4a3f1c;--gd:#e0b83a;--ok:#5ad07f;--no:#ff7b72;--sl:#e8dcb0;--sd:#3b3b3f}}
+:root[data-theme="dark"]{--bg:#0e0e0f;--fg:#f3eedd;--card:#1a1a1c;--ln:#4a3f1c;--gd:#e0b83a;--ok:#5ad07f;--no:#ff7b72;--sl:#e8dcb0;--sd:#3b3b3f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Georgia,"Times New Roman",serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.2;margin:.2em 0 .5em}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{flex:none}
+button{font:inherit;cursor:pointer;border:1px solid var(--gd);background:transparent;color:var(--fg);padding:8px 14px;border-radius:4px}
+button:hover,nav button.on{background:var(--gd);color:var(--bg)}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+button:disabled{opacity:.6;cursor:default}
+.pg{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+.pg:not([hidden]){animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.pg:not([hidden]){animation:none}}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;min-height:70vh}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.2rem,7vw,3.8rem);color:var(--gd)}
+.meta{border-left:3px solid var(--gd);padding-left:12px;margin:14px 0}
+.cta{background:var(--gd);color:var(--bg);font-weight:bold;padding:11px 20px}
+.mini{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));aspect-ratio:1;border:3px solid var(--gd);max-width:420px;width:100%;justify-self:center}
+.mini div{display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;line-height:1}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:6px;padding:14px 18px;margin:14px 0}
+.eq{font-family:Georgia,serif;font-size:1.25em;text-align:center;color:var(--gd);padding:8px}
+table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid var(--ln);padding:6px 12px;text-align:left}
+.wrap{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:20px;align-items:start}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+#bd{--q:56px;display:grid;grid-template-columns:repeat(8,var(--q));grid-template-rows:repeat(8,var(--q));width:max-content;border:4px solid var(--gd);user-select:none}
+@media(max-width:520px){#bd{--q:38px}}
+.s{position:relative;display:flex;align-items:center;justify-content:center;width:var(--q);height:var(--q);font-size:calc(var(--q)*.72);padding:0;border:0;border-radius:0;line-height:1;overflow:hidden;color:inherit}
+.s.l{background:#e8dcb0}.s.d{background:#3b3b3f}
+.s.l:hover,.s.d:hover{filter:brightness(1.1)}
+.s.sel{outline:3px solid #e0b83a;outline-offset:-3px}
+.s.t::after{content:"";width:28%;height:28%;border-radius:50%;background:rgba(224,184,58,.85);position:absolute}
+.s.t.c::after{width:86%;height:86%;background:none;border:4px solid rgba(224,184,58,.9)}
+.s.k{box-shadow:inset 0 0 0 4px var(--no)}
+.pw{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,1px 1px 0 #000,-1px -1px 0 #000}
+.pb{color:#111;text-shadow:0 0 2px #f3eedd,0 0 1px #f3eedd}
+#hs{max-height:230px;overflow:auto;font-size:.9em;margin:0;padding-left:22px}
+.stat{font-size:1.05em;font-weight:bold;color:var(--gd)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.no{background:var(--no);color:#fff;border-color:var(--no)}
+.ex{border-left:4px solid var(--gd);padding:6px 12px;margin-top:10px;background:var(--card)}
+.tag{color:var(--gd);font-weight:bold}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+#ov[hidden]{display:none}
+#ovc{background:var(--bg);border:2px solid var(--gd);border-radius:8px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:18px}
+textarea{width:100%;min-height:70px;font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--ln);border-radius:4px;padding:8px}
+.big{font-size:3.2rem;color:var(--gd);font-family:Georgia,serif;margin:0}
+</style>
+</head>
+<body>
+<nav aria-label="Menu">
+<button data-p="home" onclick="show('home')">Beranda</button>
+<button data-p="materi" onclick="show('materi')">Materi</button>
+<button data-p="game" onclick="show('game')">Main Catur</button>
+<button data-p="latihan" onclick="show('latihan')">Latihan</button>
+<button data-p="refleksi" onclick="show('refleksi')">Refleksi</button>
+<button data-p="hasil" onclick="show('hasil')">Hasil</button>
+<button id="mt" onclick="toggleM()" aria-pressed="true">♪ Musik: Nyala</button>
+</nav>
+
+<section class="pg" id="p-home">
+<div class="hero">
+<div>
+<h1>CHECKMATE FACTORIAL</h1>
+<h2>Belajar Faktorial Melalui Permainan Catur</h2>
+<div class="meta">Materi: Faktorial<br>Mata pelajaran: Matematika<br>Kelas: XII SMA</div>
+<button class="cta" onclick="show('materi')">Mulai Belajar</button>
+<button onclick="help()">Petunjuk Permainan</button>
+</div>
+<div class="mini" id="mini" aria-hidden="true"></div>
+</div>
+</section>
+
+<section class="pg" id="p-materi" hidden>
+<h2>Tujuan Pembelajaran</h2>
+<div class="card">Setelah belajar, kamu mampu:
+<ol><li>Memahami pengertian faktorial dan simbol (!).</li><li>Menjelaskan konsep dasar faktorial.</li><li>Menghitung nilai faktorial suatu bilangan.</li><li>Menyelesaikan operasi yang melibatkan faktorial.</li><li>Menerapkan faktorial dalam masalah sehari-hari.</li><li>Berpikir logis dan memecahkan masalah lewat permainan catur.</li></ol></div>
+<h2>Materi Faktorial</h2>
+<div class="card"><h3>A. Pengertian</h3>
+<p>Faktorial adalah perkalian bilangan asli secara berurutan dari bilangan itu sampai 1. Faktorial juga menyatakan banyaknya cara menyusun n benda berbeda dalam satu baris. Bayangkan 3 bidak berbeda di satu baris: ada 3 × 2 × 1 = 6 susunan.</p>
+<div class="eq">n! = n × (n − 1) × (n − 2) × … × 2 × 1</div></div>
+<div class="card"><h3>B. Contoh</h3>
+<table><tr><td>1! = 1</td><td>2! = 2 × 1 = 2</td></tr><tr><td>3! = 3 × 2 × 1 = 6</td><td>4! = 4 × 3 × 2 × 1 = 24</td></tr><tr><td>5! = 5 × 4 × 3 × 2 × 1 = 120</td><td class="tag">0! = 1 (ketentuan khusus)</td></tr></table></div>
+<div class="card"><h3>C. Sifat-sifat</h3>
+<ul><li>n! = n × (n − 1)!</li><li>0! = 1</li><li>n! / (n − 1)! = n</li></ul></div>
+<div class="card"><h3>D. Contoh soal</h3>
+<p><b>1. Hitung 6! / 4!</b><br>6! / 4! = (6 × 5 × 4!) / 4! = 6 × 5 = <b>30</b></p>
+<p><b>2. Hitung 5! + 3!</b><br>5! = 120 dan 3! = 6, maka 120 + 6 = <b>126</b>. Faktorial tidak boleh dijumlahkan langsung dengan menjumlahkan angkanya.</p>
+<p><b>3. Sederhanakan (n + 1)! / (n − 1)!</b><br>(n + 1)! = (n + 1) × n × (n − 1)!, maka hasilnya (n + 1) × n = <b>n(n + 1)</b></p></div>
+<button class="cta" onclick="show('game')">Lanjut main catur</button>
+</section>
+
+<section class="pg" id="p-game" hidden>
+<h2>Main Catur 1 VS COM</h2>
+<p>Kamu bisa memilih bidak putih atau hitam sebelum mulai. Sebelum setiap langkah, kamu harus menjawab satu tantangan faktorial dulu. Jawaban benar memberi poin.</p>
+<div class="wrap">
+<div id="bd" role="grid" aria-label="Papan catur"></div>
+<div>
+<div class="card"><div class="stat" id="tn">Giliran: kamu</div><div id="mg"></div><div class="stat" id="pt">Poin: 0</div></div>
+<div class="card">
+<label>Level komputer: <select id="lv"><option value="1">Mudah</option><option value="2" selected>Sedang</option><option value="3">Sulit</option></select></label><br><br>
+<button class="cta" onclick="newGame()">Ulangi Permainan</button> <button onclick="show('home')">Kembali ke Menu</button>
+</div>
+<div class="card"><b>Riwayat langkah</b><ol id="hs"></ol></div>
+</div></div>
+</section>
+
+<section class="pg" id="p-latihan" hidden>
+<h2>Latihan Soal</h2>
+<div class="card" id="prbox"></div>
+</section>
+
+<section class="pg" id="p-refleksi" hidden>
+<h2>Refleksi Pembelajaran</h2>
+<div id="rf"></div>
+<button class="cta" onclick="cp()">Salin Jawaban Refleksi</button> <button onclick="show('hasil')">Lihat Hasil</button>
+<p id="cpm" role="status"></p>
+</section>
+
+<section class="pg" id="p-hasil" hidden>
+<h2>Hasil Belajar</h2>
+<div class="card" id="hs2"></div>
+</section>
+
+<div id="ov" hidden><div id="ovc"></div></div>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+var S={tot:0,ok:0,pts:0};
+var R=function(a,b){return a+Math.floor(Math.random()*(b-a+1))};
+var sh=function(a){for(var i=a.length-1;i>0;i--){var j=R(0,i);var t=a[i];a[i]=a[j];a[j]=t}return a};
+var F=[1,1,2,6,24,120,720,5040,40320,362880,3628800];
+var G0={K:'\u265A',Q:'\u265B',R:'\u265C',B:'\u265D',N:'\u265E',P:'\u265F'};
+
+/* ---------- navigasi ---------- */
+function show(id){
+  document.querySelectorAll('.pg').forEach(function(e){e.hidden=e.id!=='p-'+id});
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.p===id)});
+  window.scrollTo(0,0);
+  if(id==='hasil')res();
+  if(id==='latihan'&&!$('#prbox').innerHTML)prShow();
+  if(id==='game'&&!B)newGame();
+}
+function ov(h){$('#ovc').innerHTML=h;$('#ov').hidden=false}
+function help(){ov('<h3>Petunjuk Permainan</h3><ol><li>Pelajari materi faktorial lebih dulu.</li><li>Di menu Main Catur, klik bidakmu, lalu klik titik emas untuk berpindah.</li><li>Sebelum setiap langkahmu muncul satu tantangan faktorial. Jawab dulu, baru bidak boleh digerakkan. Jawaban benar +10 poin.</li><li>Kerjakan 10 soal di menu Latihan.</li><li>Isi refleksi, lalu lihat hasilmu.</li></ol><p>Catatan: rokade dan en passant tidak dipakai. Pion yang sampai ujung menjadi ratu.</p><button class="cta" onclick="$(\'#ov\').hidden=true">Tutup</button>')}
+
+/* ---------- hiasan beranda ---------- */
+(function(){var r='rnbqkbnr',h='';for(var i=0;i<64;i++){var y=i>>3,x=i&7,p='';
+ if(y==0)p='<span class="pb">'+G0[r[x].toUpperCase()]+'\uFE0E</span>';
+ if(y==1)p='<span class="pb">'+G0.P+'\uFE0E</span>';
+ if(y==6)p='<span class="pw">'+G0.P+'\uFE0E</span>';
+ if(y==7)p='<span class="pw">'+G0[r[x].toUpperCase()]+'\uFE0E</span>';
+ h+='<div style="background:'+((x+y)%2?'#3b3b3f':'#e8dcb0')+'">'+p+'</div>'}
+ $('#mini').innerHTML=h})();
+
+/* ---------- soal ---------- */
+function prod(n,k){var a=[];for(var i=0;i<k;i++)a.push(n-i);return a.join(' × ')}
+function mk(t,ans,e){var s=[ans],g=0;
+ while(s.length<4&&g++<80){var c=[ans+R(1,3)*(R(0,1)?1:-1),ans*2,Math.round(ans/2),ans+R(1,10),ans-R(1,5)][R(0,4)];
+  if(c>0&&Number.isInteger(c)&&s.indexOf(c)<0)s.push(c)}
+ var o=sh(s.slice());return{t:t,o:o.map(String),a:o.indexOf(ans),e:e,l:'Tantangan'}}
+function mkQ(){var n,d,a,b,k;switch(R(0,4)){
+ case 0:n=R(3,6);return mk('Berapakah nilai '+n+'!?',F[n],n+'! = '+prod(n,n)+' = '+F[n]+'.');
+ case 1:n=R(5,8);d=R(1,2);return mk('Hitunglah '+n+'! / '+(n-d)+'!.',F[n]/F[n-d],n+'! / '+(n-d)+'! = '+prod(n,d)+' = '+F[n]/F[n-d]+'.');
+ case 2:a=R(4,6);b=R(2,3);return mk('Berapakah hasil dari '+a+'! + '+b+'!?',F[a]+F[b],a+'! = '+F[a]+' dan '+b+'! = '+F[b]+', jadi hasilnya '+(F[a]+F[b])+'.');
+ case 3:k=R(3,5);return mk('Jika '+k+'! = '+F[k]+', berapakah nilai '+(k+1)+'!?',F[k+1],(k+1)+'! = '+(k+1)+' × '+k+'! = '+(k+1)+' × '+F[k]+' = '+F[k+1]+'.');
+ default:n=R(6,9);return mk('Sederhanakan '+n+'! / '+(n-2)+'!.',n*(n-1),n+'! / '+(n-2)+'! = '+n+' × '+(n-1)+' = '+n*(n-1)+'.')}}
+var PR=[
+{l:'Mudah',t:'Berapakah nilai 5!?',o:['25','60','120','720'],a:2,e:'5! = 5 × 4 × 3 × 2 × 1 = 120.'},
+{l:'Mudah',t:'Berapakah nilai 0! + 1!?',o:['0','1','2','3'],a:2,e:'0! = 1 dan 1! = 1, jadi 1 + 1 = 2.'},
+{l:'Mudah',t:'Hitunglah 6! / 4!.',o:['2','12','30','60'],a:2,e:'6! / 4! = 6 × 5 = 30.'},
+{l:'Mudah',t:'Berapakah nilai 3! × 2!?',o:['8','12','36','48'],a:1,e:'3! = 6 dan 2! = 2, jadi 6 × 2 = 12.'},
+{l:'Sedang',t:'Sederhanakan 7! / 5!.',o:['14','21','42','84'],a:2,e:'7! / 5! = 7 × 6 = 42.'},
+{l:'Sedang',t:'Berapakah hasil dari 5! + 3!?',o:['8','126','720','126 × 6'],a:1,e:'5! = 120 dan 3! = 6, jadi 120 + 6 = 126.'},
+{l:'Sedang',t:'Berapa cara menyusun 6 bidak catur yang berbeda dalam satu baris?',o:['36','120','720','5.040'],a:2,e:'Banyak susunan = 6! = 720.'},
+{l:'Sedang',t:'Hitunglah 8! / (6! × 2!).',o:['14','28','56','112'],a:1,e:'8! / 6! = 8 × 7 = 56, lalu 56 / 2! = 28.'},
+{l:'Sulit',t:'Hitunglah 10! / (8! × 2!).',o:['35','45','90','180'],a:1,e:'10! / 8! = 10 × 9 = 90, lalu 90 / 2 = 45.'},
+{l:'Sulit',t:'Jika n! / (n − 2)! = 56, berapakah nilai n?',o:['6','7','8','9'],a:2,e:'n! / (n − 2)! = n(n − 1) = 56. Karena 8 × 7 = 56, maka n = 8.'}];
+
+function renderQ(el,q,cb){
+  var h='<p><b>'+q.t+'</b></p>';
+  q.o.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'">'+'ABCD'[i]+'. '+o+'</button>'});
+  el.innerHTML=h+'<div id="fb"></div>';
+  el.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.i,ok=i===q.a;
+    el.querySelectorAll('.opt').forEach(function(x){x.disabled=true;if(+x.dataset.i===q.a)x.classList.add('ok')});
+    if(!ok)b.classList.add('no');sfx(ok?'ok':'no');
+    $('#fb').innerHTML='<div class="ex"><b>'+(ok?'Benar!':'Belum tepat. Jawaban yang benar: '+'ABCD'[q.a]+'.')+'</b><br>'+q.e+'</div>';
+    cb(ok)}})}
+
+/* ---------- latihan ---------- */
+var pr={i:0,ok:0};
+function prShow(){var bx=$('#prbox');
+  if(pr.i>=PR.length){bx.innerHTML='<h3>Latihan selesai</h3><p>Skor latihan: '+pr.ok+' dari '+PR.length+' benar.</p><button class="cta" onclick="show(\'refleksi\')">Lanjut ke Refleksi</button> <button onclick="prReset()">Ulangi Latihan</button>';return}
+  var q=PR[pr.i];bx.innerHTML='<div class="tag">Soal '+(pr.i+1)+' dari '+PR.length+' (tingkat '+q.l+')</div><div id="qq"></div><div id="nx"></div>';
+  renderQ($('#qq'),q,function(ok){S.tot++;if(ok){S.ok++;pr.ok++}
+    $('#nx').innerHTML='<br><button class="cta" onclick="pr.i++;prShow()">'+(pr.i==PR.length-1?'Lihat skor':'Soal berikutnya')+'</button>'})}
+function prReset(){S.tot-=pr.i;S.ok-=pr.ok;pr={i:0,ok:0};prShow()}
+
+/* ---------- catur ---------- */
+var START='rnbqkbnr'+'pppppppp'+'.'.repeat(32)+'PPPPPPPP'+'RNBQKBNR';
+var V={p:100,n:320,b:330,r:500,q:900,k:0};
+var B=null,turn='w',sel=null,lm=[],hist=[],busy=false,over=false,me='w',cm='b',gid=0;
+var isW=function(c){return c!=='.'&&c===c.toUpperCase()};
+var KN=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
+var DR=[[1,0],[-1,0],[0,1],[0,-1]],DG=[[1,1],[1,-1],[-1,1],[-1,-1]];
+function pseudo(b,i){var p=b[i],t=p.toLowerCase(),w=isW(p),r=i>>3,c=i&7,m=[];
+  function add(rr,cc){if(rr<0||rr>7||cc<0||cc>7)return 0;var q=b[rr*8+cc];if(q==='.'){m.push(rr*8+cc);return 1}if(isW(q)!==w)m.push(rr*8+cc);return 0}
+  if(t==='p'){var d=w?-1:1,s=w?6:1;
+    if(r+d>=0&&r+d<8&&b[(r+d)*8+c]==='.'){m.push((r+d)*8+c);if(r===s&&b[(r+2*d)*8+c]==='.')m.push((r+2*d)*8+c)}
+    [-1,1].forEach(function(dc){var cc=c+dc,rr=r+d;if(cc>=0&&cc<8&&rr>=0&&rr<8){var q=b[rr*8+cc];if(q!=='.'&&isW(q)!==w)m.push(rr*8+cc)}})}
+  else if(t==='n')KN.forEach(function(k){add(r+k[0],c+k[1])});
+  else if(t==='k')DR.concat(DG).forEach(function(k){add(r+k[0],c+k[1])});
+  else{var ds=t==='r'?DR:t==='b'?DG:DR.concat(DG);
+    ds.forEach(function(k){var n=1;while(add(r+k[0]*n,c+k[1]*n))n++})}
+  return m}
+function make(b,f,t){var n=b.slice(),p=n[f];n[t]=p;n[f]='.';
+  if(p==='P'&&t<8)n[t]='Q';if(p==='p'&&t>55)n[t]='q';return n}
+function inCheck(b,side){var k=b.indexOf(side==='w'?'K':'k'),w=side==='w';
+  for(var i=0;i<64;i++){var p=b[i];if(p!=='.'&&isW(p)!==w&&pseudo(b,i).indexOf(k)>=0)return true}return false}
+function legal(b,side){var w=side==='w',ms=[];
+  for(var i=0;i<64;i++){var p=b[i];if(p==='.'||isW(p)!==w)continue;
+    pseudo(b,i).forEach(function(t){if(!inCheck(make(b,i,t),side))ms.push([i,t])})}
+  return ms}
+function ev(b){var s=0;for(var i=0;i<64;i++){var p=b[i];if(p==='.')continue;var t=p.toLowerCase(),
+  v=V[t]+((t==='p'||t==='n')?(7-Math.abs((i&7)-3.5)-Math.abs((i>>3)-3.5))*4:0);s+=isW(p)?v:-v}return s}
+function srch(b,side,d,a,be){var ms=legal(b,side);
+  if(!ms.length)return inCheck(b,side)?-99999-d:0;
+  if(d===0)return(side==='w'?1:-1)*ev(b);
+  ms.sort(function(x,y){return(b[y[1]]!=='.')-(b[x[1]]!=='.')});
+  var o=side==='w'?'b':'w';
+  for(var i=0;i<ms.length;i++){var v=-srch(make(b,ms[i][0],ms[i][1]),o,d-1,-be,-a);if(v>=be)return be;if(v>a)a=v}
+  return a}
+function best(){var ms=legal(B,cm),lv=+$('#lv').value;
+  if(lv===1){var cp=ms.filter(function(m){return B[m[1]]!=='.'}),pl=cp.length&&Math.random()<.5?cp:ms;return pl[R(0,pl.length-1)]}
+  var bm=null,bv=-1e9;
+  ms.forEach(function(m){var v=-srch(make(B,m[0],m[1]),me,lv-1,-1e6,1e6)+Math.random()*2;if(v>bv){bv=v;bm=m}});
+  return bm}
+var nm=function(i){return'abcdefgh'[i&7]+(8-(i>>3))};
+function msg(t){$('#mg').textContent=t}
+function draw(){var h='',kp=inCheck(B,turn)?B.indexOf(turn==='w'?'K':'k'):-1;
+  for(var j=0;j<64;j++){var i=me==='w'?j:63-j,p=B[i],c='s '+((((i>>3)+(i&7))%2)?'d':'l');
+    if(i===sel)c+=' sel';if(lm.indexOf(i)>=0)c+=p!=='.'?' t c':' t';if(i===kp)c+=' k';
+    h+='<button class="'+c+'" data-i="'+i+'" aria-label="'+nm(i)+'">'+(p!=='.'?'<span class="'+(isW(p)?'pw':'pb')+'">'+G0[p.toUpperCase()]+'\uFE0E</span>':'')+'</button>'}
+  $('#bd').innerHTML=h;
+  $('#hs').innerHTML=hist.map(function(x){return'<li>'+x+'</li>'}).join('');$('#hs').scrollTop=1e6;
+  $('#tn').textContent=over?'Permainan selesai':(turn===me?'Giliran: kamu':'Giliran: komputer');
+  $('#pt').textContent='Poin: '+S.pts}
+function newGame(){gid++;B=START.split('');turn='w';sel=null;lm=[];hist=[];busy=true;over=false;draw();msg('Pilih warna bidakmu.');
+  ov('<h3>Pilih warna bidakmu</h3><p>Putih berjalan lebih dulu. Jika kamu memilih hitam, komputer melangkah duluan.</p><button class="cta" onclick="startAs(\'w\')">Putih</button> <button onclick="startAs(\'b\')">Hitam</button>')}
+function startAs(c){me=c;cm=c==='w'?'b':'w';$('#ov').hidden=true;busy=false;draw();
+  if(me==='w'){msg('Jawab tantangan dulu, lalu gerakkan bidak putihmu.');ask(function(){})}else com()}
+function endCheck(){var ms=legal(B,turn),ck=inCheck(B,turn);
+  if(!ms.length){over=true;
+    if(ck&&turn===cm){S.pts+=50;msg('Skakmat! Kamu menang dan mendapat bonus 50 poin.')}
+    else msg(ck?'Skakmat. Komputer menang. Coba lagi!':'Remis (stalemat).');
+    draw();return true}
+  msg(ck?'Skak!':(turn===me?'Giliranmu.':'Komputer berpikir…'));return false}
+$('#bd').addEventListener('click',function(e){var b=e.target.closest('.s');if(!b)return;clk(+b.dataset.i)});
+function clk(i){if(busy||over||turn!==me)return;var p=B[i];
+  if(sel!==null&&lm.indexOf(i)>=0){go(sel,i);return}
+  if(p!=='.'&&isW(p)===(me==='w')){sel=i;lm=legal(B,me).filter(function(m){return m[0]===i}).map(function(m){return m[1]})}else{sel=null;lm=[]}
+  draw()}
+function go(f,t){var cap=B[t]!=='.';B=make(B,f,t);hist.push('Kamu: '+nm(f)+'-'+nm(t)+(cap?' (makan)':''));sel=null;lm=[];turn=cm;
+  draw();if(endCheck())return;com()}
+function com(){busy=true;msg('Komputer berpikir…');draw();
+  var g=gid;setTimeout(function(){if(g!==gid)return;var m=best(),cap=B[m[1]]!=='.';B=make(B,m[0],m[1]);hist.push('COM: '+nm(m[0])+'-'+nm(m[1])+(cap?' (makan)':''));turn=me;busy=false;draw();if(!endCheck())ask(function(){})},80)}
+function ask(cb){var q=mkQ();
+  ov('<h3>Tantangan Faktorial</h3><div id="mq"></div><div id="mn"></div>');
+  renderQ($('#mq'),q,function(ok){S.tot++;if(ok){S.ok++;S.pts+=10}
+    $('#mn').innerHTML='<br><p class="tag">'+(ok?'+10 poin!':'Pelajari pembahasannya, lalu lanjut melangkah.')+'</p><button class="cta" id="lj">Lanjut melangkah</button>';
+    $('#lj').onclick=function(){$('#ov').hidden=true;draw();cb()};$('#lj').focus()})}
+
+/* ---------- refleksi & hasil ---------- */
+var RQ=['Apa yang kamu pahami tentang konsep faktorial setelah mengikuti pembelajaran ini?','Bagian materi faktorial apa yang paling mudah kamu pahami?','Bagian mana yang masih sulit dipahami?','Apakah permainan catur membantumu memahami materi faktorial?','Apa manfaat yang kamu dapatkan dari pembelajaran ini?'];
+$('#rf').innerHTML=RQ.map(function(q,i){return'<div class="card"><label for="r'+i+'"><b>'+(i+1)+'. '+q+'</b></label><textarea id="r'+i+'"></textarea></div>'}).join('');
+function cp(){var t=RQ.map(function(q,i){return(i+1)+'. '+q+'\n'+$('#r'+i).value}).join('\n\n');
+  try{navigator.clipboard.writeText(t).then(function(){$('#cpm').textContent='Jawaban disalin. Tempel ke catatan atau kirim ke gurumu.'},function(){$('#cpm').textContent='Gagal menyalin. Blok teks di kolom lalu salin manual.'})}
+  catch(e){$('#cpm').textContent='Gagal menyalin. Blok teks di kolom lalu salin manual.'}}
+function res(){var bx=$('#hs2');
+  if(!S.tot){bx.innerHTML='<p>Belum ada soal yang dikerjakan. Jawab tantangan saat bermain catur atau kerjakan latihan soal.</p><button class="cta" onclick="show(\'latihan\')">Kerjakan Latihan</button>';return}
+  var n=Math.round(S.ok/S.tot*100),p,m;
+  if(n>=90){p='Grandmaster';m='Luar biasa! Pemahaman faktorialmu sangat kuat. Bantu temanmu belajar juga.'}
+  else if(n>=75){p='Master';m='Bagus sekali! Tinggal sedikit lagi. Ulangi soal yang salah untuk menyempurnakannya.'}
+  else if(n>=60){p='Kandidat Master';m='Kamu di jalur yang benar. Baca ulang sifat-sifat faktorial lalu coba latihan lagi.'}
+  else{p='Pemula';m='Jangan menyerah. Setiap pemain catur hebat mulai dari langkah dasar. Baca materi lagi dan coba lagi.'}
+  bx.innerHTML='<p class="big">'+n+'</p><p class="tag">Predikat: '+p+'</p><table><tr><td>Total soal dikerjakan</td><td>'+S.tot+'</td></tr><tr><td>Jawaban benar</td><td>'+S.ok+'</td></tr><tr><td>Jawaban salah</td><td>'+(S.tot-S.ok)+'</td></tr><tr><td>Poin catur</td><td>'+S.pts+'</td></tr></table><p>'+m+'</p>'}
+
+
+/* ---------- musik latar (dibuat langsung oleh browser) ---------- */
+var AC=null,mg=null,mOn=true,step=0,nxt=0,tm=null;
+var CH=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]];
+var mf=function(n){return 440*Math.pow(2,(n-69)/12)};
+function tone(f,t,d,ty,v){var o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.05)}
+function sched(){while(nxt<AC.currentTime+.6){var c=CH[(step>>3)%4],k=step%8;
+  if(k===0){c.forEach(function(n){tone(mf(n-12),nxt,3.4,'triangle',.14)});tone(mf(c[0]-24),nxt,3.4,'sine',.25)}
+  tone(mf(c[[0,1,2,1,2,1,0,2][k]]+12),nxt,.7,'sine',.2);
+  step++;nxt+=.45}}
+function ensureAC(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();mg=AC.createGain();mg.gain.value=0;mg.connect(AC.destination)}
+  if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
+function mStart(){if(!mOn||!ensureAC())return;mg.gain.value=.22;if(!tm){nxt=AC.currentTime+.1;tm=setInterval(sched,200)}}
+function mStop(){if(tm){clearInterval(tm);tm=null}if(mg)mg.gain.value=0}
+var SF={menu:[[660,0,.09],[880,.06,.1]],sq:[[330,0,.1]],ok:[[660,0,.12],[880,.1,.12],[1100,.2,.2]],no:[[220,0,.2],[170,.14,.25]]};
+function sfx(k){if(!ensureAC())return;var t=AC.currentTime;SF[k].forEach(function(n){var o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=n[0];
+  g.gain.setValueAtTime(.0001,t+n[1]);g.gain.linearRampToValueAtTime(.18,t+n[1]+.01);g.gain.exponentialRampToValueAtTime(.0001,t+n[1]+n[2]);
+  o.connect(g);g.connect(AC.destination);o.start(t+n[1]);o.stop(t+n[1]+n[2]+.05)})}
+document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('button');if(!b||b.disabled||b.classList.contains('opt'))return;sfx(b.classList.contains('s')?'sq':'menu')});
+function toggleM(){mOn=!mOn;if(mOn)mStart();else mStop();
+  $('#mt').textContent='\u266A Musik: '+(mOn?'Nyala':'Mati');$('#mt').setAttribute('aria-pressed',mOn)}
+document.addEventListener('pointerdown',mStart,{once:true});
+document.addEventListener('visibilitychange',function(){if(document.hidden)mStop();else mStart()});
+
+show('home');
+</script>
+</body>
+</html>
